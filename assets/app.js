@@ -1,127 +1,102 @@
 (function () {
   "use strict";
 
-  /* ------------------------------------------------------------ typewriter */
-  var roles = [
-    "Senior iOS Developer",
-    "Swift · SwiftUI · UIKit",
-    "Smart-home iOS engineer",
-    "iOS team lead — Morocco"
-  ];
-  var typed = document.getElementById("typed");
-  var ri = 0, ci = 0, deleting = false;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function type() {
-    if (!typed) return;
-    var current = roles[ri];
-    typed.textContent = current.slice(0, ci);
-
-    var speed = deleting ? 34 : 72;
-    if (!deleting && ci === current.length) { speed = 1500; deleting = true; }
-    else if (deleting && ci === 0) { speed = 350; deleting = false; ri = (ri + 1) % roles.length; }
-    else { ci += deleting ? -1 : 1; }
-
-    setTimeout(type, speed);
-  }
-  if (typed && window.matchMedia("(prefers-reduced-motion: reduce)").matches === false) {
-    setTimeout(type, 600);
-  } else if (typed) {
-    typed.textContent = roles[0];
-  }
-
-  /* ------------------------------------------------------------ live clock (Casablanca) */
+  /* ------------------------------------------------------------ clock */
   var clockEl = document.getElementById("clock");
-  var tz = "Africa/Casablanca";
+  var tzEl = document.getElementById("tz");
+  var TZ = "Africa/Casablanca";
+
   function tick() {
-    if (!clockEl) return;
     try {
-      clockEl.textContent = new Intl.DateTimeFormat("en-GB", {
-        timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-      }).format(new Date());
+      var now = new Date();
+      if (clockEl) {
+        clockEl.textContent = new Intl.DateTimeFormat("en-GB", {
+          timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false
+        }).format(now);
+      }
+      if (tzEl) {
+        var parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: TZ, timeZoneName: "shortOffset"
+        }).formatToParts(now);
+        var off = parts.filter(function (p) { return p.type === "timeZoneName"; })[0];
+        var label = off ? off.value : "GMT+1";
+        // Present offsets the way the reference profile does: "UTC" / "UTC+1".
+        var m = /GMT([+-]\d{1,2})?/.exec(label);
+        if (m) {
+          var h = m[1] ? parseInt(m[1], 10) : 0;
+          tzEl.textContent = h === 0 ? "UTC" : "UTC" + (h > 0 ? "+" : "") + h;
+        } else {
+          tzEl.textContent = label;
+        }
+      }
     } catch (e) {
-      clockEl.textContent = new Date().toLocaleTimeString("en-GB", { hour12: false });
+      if (clockEl) clockEl.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
     }
   }
   tick();
-  setInterval(tick, 1000);
+  setInterval(tick, 30000);
 
-  /* ------------------------------------------------------------ reveal on scroll */
-  var reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("in"); });
-  }
-
-  /* ------------------------------------------------------------ count-up */
-  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
-  function animateCount(el) {
-    var target = parseFloat(el.getAttribute("data-count")) || 0;
-    var dur = 1400;
-    var start = null;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.textContent = Math.round(target);
-      return;
+  /* ------------------------------------------------------------ stars */
+  var starHost = document.getElementById("stars");
+  if (starHost) {
+    var count = window.innerWidth < 700 ? 70 : 150;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < count; i++) {
+      var s = document.createElement("i");
+      s.className = "star" + (Math.random() > 0.88 ? " star--big" : "");
+      var size = Math.random() * 1.6 + 0.6;
+      s.style.width = size + "px";
+      s.style.height = size + "px";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.setProperty("--o", (0.25 + Math.random() * 0.65).toFixed(2));
+      s.style.setProperty("--dur", (2.6 + Math.random() * 4.5).toFixed(2) + "s");
+      s.style.setProperty("--delay", (-Math.random() * 6).toFixed(2) + "s");
+      frag.appendChild(s);
     }
-    function frame(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      el.textContent = Math.round(easeOutCubic(p) * target);
-      if (p < 1) requestAnimationFrame(frame);
+    starHost.appendChild(frag);
+  }
+
+  /* ------------------------------------------------- wave engraving */
+  var svg = document.querySelector(".engraving");
+  if (svg && !reduceMotion) {
+    var NS = "http://www.w3.org/2000/svg";
+    var W = 600, H = 220;
+    var LINES = 26;
+    for (var i = 0; i < LINES; i++) {
+      var t = i / (LINES - 1);
+      var baseY = 26 + t * (H - 52);
+      var amp = 8 + 30 * Math.sin(t * Math.PI);
+      var phase = i * 0.55;
+      var d = "";
+      for (var x = -20; x <= W + 20; x += 10) {
+        var y = baseY
+          + Math.sin(x / 64 + phase) * amp * 0.55
+          + Math.sin(x / 29 + phase * 1.7) * amp * 0.16;
+        d += (x === -20 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1) + " ";
+      }
+      var path = document.createElementNS(NS, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", "#d3def2");
+      path.setAttribute("stroke-width", "1");
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("opacity", (0.08 + 0.2 * Math.sin(t * Math.PI)).toFixed(3));
+      svg.appendChild(path);
     }
-    requestAnimationFrame(frame);
-  }
-
-  var counters = document.querySelectorAll(".count");
-  if ("IntersectionObserver" in window) {
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); }
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(function (el) { cio.observe(el); });
-  } else {
-    counters.forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
-  }
-
-  /* ------------------------------------------------------------ scroll spy (subtle) */
-  var links = Array.prototype.slice.call(document.querySelectorAll(".nav__link"));
-  var sections = links.map(function (a) {
-    return document.querySelector(a.getAttribute("href"));
-  }).filter(Boolean);
-
-  if ("IntersectionObserver" in window && links.length) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          links.forEach(function (l) { l.classList.remove("is-active"); });
-          var link = links.filter(function (l) { return l.getAttribute("href") === "#" + e.target.id; })[0];
-          if (link) link.classList.add("is-active");
-        }
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    sections.forEach(function (s) { spy.observe(s); });
-  }
-
-  /* ------------------------------------------------------------ parallax aura on pointer */
-  var aura = document.querySelector(".aura");
-  if (aura && window.matchMedia("(pointer: fine)").matches) {
-    var mx = 0, my = 0, tx = 0, ty = 0, raf = null;
-    window.addEventListener("pointermove", function (e) {
-      mx = (e.clientX / window.innerWidth - 0.5);
-      my = (e.clientY / window.innerHeight - 0.5);
-    });
-    function loop() {
-      tx += (mx - tx) * 0.05;
-      ty += (my - ty) * 0.05;
-      aura.style.transform = "translate3d(" + (tx * -30) + "px, " + (ty * -20) + "px, 0)";
-      raf = requestAnimationFrame(loop);
+  } else if (svg) {
+    // static fallback: a few simple lines
+    for (var k = 0; k < 9; k++) {
+      var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      var y = 40 + k * 18;
+      p.setAttribute("d", "M0 " + y + " C 150 " + (y - 26) + ", 450 " + (y + 26) + ", 600 " + y);
+      p.setAttribute("fill", "none");
+      p.setAttribute("stroke", "#d3def2");
+      p.setAttribute("stroke-width", "1");
+      p.setAttribute("opacity", "0.18");
+      svg.appendChild(p);
     }
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) loop();
   }
 })();
