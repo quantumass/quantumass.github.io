@@ -1,30 +1,14 @@
-# Soufiane Masmoud — Portfolio
+# soufiane.masmoud.com → nym.so/masmoud
 
-My personal portfolio &amp; résumé, deployed as a GitHub Pages user site.
+This GitHub Pages site now **redirects to the nym.so bio**:
 
-**Live:** https://quantumass.github.io/
+- Destination: https://nym.so/masmoud
+- Custom domain: `soufiane.masmoud.com` (see `CNAME`)
+- `quantumass.github.io` redirects to the custom domain, which redirects to nym.
 
-## Stack
+The previous full portfolio (HTML/CSS/JS + résumé PDF) is preserved in this
+repository's git history (commits up to `07002fb`). To restore it:
 
-A hand-built, dependency-free static site: semantic `index.html`, one stylesheet
-(`assets/styles.css`) and one script (`assets/app.js`). No framework, no build step.
-
-- **Typography** — Fraunces (display serif) + IBM Plex Mono (labels/data) + Instrument Sans (body)
-- **Aesthetic** — a dark "instrument / telemetry" theme with an animated aura, grain and grid
-- **Enhancements** — typewriter hero, live Casablanca clock, count-up stats, scroll-reveal,
-  pointer-parallax aura, full `prefers-reduced-motion` support
-
-## Structure
-
+```bash
+git revert <redirect-commit>   # or checkout the old tree and push
 ```
-index.html              — the single page
-assets/styles.css       — all styles
-assets/app.js           — interactions
-assets/monogram.svg     — favicon / brand mark
-Soufiane-Masmoud-CV.pdf — downloadable résumé
-```
-
-## Deploy
-
-Pushes to `main` are served automatically by GitHub Pages at
-`https://quantumass.github.io/`.

@@ -2,368 +2,51 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Soufiane Masmoud — Senior iOS Developer</title>
-  <meta name="description" content="Soufiane Masmoud — Senior iOS Developer in Casablanca. 9+ years building Swift, SwiftUI and UIKit apps; iOS lead on Tydom (Delta Dore) and HomePilot (Rademacher), 420+ merged PRs." />
-  <meta name="author" content="Soufiane Masmoud" />
-  <meta name="theme-color" content="#050505" />
-  <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Soufiane Masmoud — Senior iOS Developer" />
-  <meta property="og:description" content="Senior iOS developer · Swift · SwiftUI · UIKit · Tydom & HomePilot · 420+ merged PRs." />
-  <link rel="canonical" href="https://soufiane.masmoud.com/" />
-  <meta property="og:url" content="https://soufiane.masmoud.com/" />
-  <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/svg+xml" href="/assets/monogram.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;450;500;600;650;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soufiane Masmoud</title>
+  <link rel="canonical" href="https://nym.so/masmoud" />
+  <meta name="robots" content="noindex, follow" />
+  <meta http-equiv="refresh" content="0; url=https://nym.so/masmoud" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect x='3' y='3' width='90' height='90' rx='22' fill='%2306080c' stroke='%23b9c6d8' stroke-width='3'/%3E%3Ctext x='48' y='63' text-anchor='middle' font-family='monospace' font-size='38' font-weight='700' fill='%23eef3ff'%3ESM%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; background: #050505; color: #f3f3f4;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      display: grid; place-items: center; text-align: center; padding: 24px;
+    }
+    .wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .mark {
+      width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 700; font-size: 30px; letter-spacing: -1px; color: #eef3ff;
+      background: radial-gradient(circle at 50% 32%, #232a3a, #05070c 75%);
+      box-shadow: 0 0 0 1.5px rgba(236,243,255,.9), 0 0 26px 4px rgba(150,180,255,.28);
+    }
+    h1 { font-size: 22px; font-weight: 650; letter-spacing: -.02em; margin: 0; }
+    p { margin: 0; color: #9da7b6; font-size: 15px; }
+    a.btn {
+      margin-top: 6px; display: inline-flex; align-items: center; gap: 8px;
+      background: #b9c6d8; color: #0a0d13; text-decoration: none; font-weight: 600;
+      font-size: 14px; padding: 11px 20px; border-radius: 11px;
+      transition: transform .18s cubic-bezier(.22,1,.36,1), background .18s;
+    }
+    a.btn:hover { background: #d7e0ef; transform: translateY(-2px); }
+    .spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); border-top-color: #b9c6d8; animation: r .8s linear infinite; }
+    @keyframes r { to { transform: rotate(360deg); } }
+  </style>
 </head>
 <body>
-  <!-- deep-space backdrop -->
-  <div class="space" aria-hidden="true">
-    <div class="space__veil"></div>
-    <div class="space__hole">
-      <span class="hole__ring"></span>
-      <span class="hole__disc"></span>
-      <span class="hole__arc hole__arc--a"></span>
-      <span class="hole__arc hole__arc--b"></span>
-    </div>
-    <div class="space__stars" id="stars"></div>
-    <div class="space__grain"></div>
-  </div>
-
-  <main class="public-page">
-    <div class="profile-scene" data-theme="hacker">
-      <div class="card-container">
-        <article class="profile-card">
-
-          <!-- ============ LEFT · IDENTITY ============ -->
-          <div class="identity-pane">
-            <header class="identity">
-              <div class="avatar-stage">
-                <svg class="engraving" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-                <div class="portrait" data-aura="black-sun">
-                  <span class="portrait__corona" aria-hidden="true"></span>
-                  <span class="monogram">SM</span>
-                </div>
-              </div>
-
-              <div class="identity-summary">
-                <div class="identity-copy">
-                  <div class="handle-line">@soufiane.masmoud</div>
-                  <h1 class="identity-name">Soufiane Masmoud</h1>
-
-                  <div class="identity-meta">
-                    <span class="identity-role">Senior iOS Developer</span>
-                    <span class="where">
-                      <span class="location">
-                        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                        Casablanca, Morocco
-                      </span>
-                      <time class="local-time" title="Africa/Casablanca">
-                        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg>
-                        <span id="clock">--:--</span><span class="tz" id="tz">GMT+1</span>
-                      </time>
-                    </span>
-                    <a class="profile-email" href="mailto:masmoud@live.com">
-                      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.99 5.73a2 2 0 0 1-2.02 0L2 7"/></svg>
-                      masmoud@live.com
-                    </a>
-                  </div>
-
-                  <p class="bio">Senior iOS developer with 9+ years in Swift, SwiftUI &amp; UIKit. I lead iOS on two European smart-home products — Tydom and HomePilot — with 420+ merged pull requests.</p>
-                </div>
-              </div>
-
-              <nav class="social-links" aria-label="Social links">
-                <a href="https://github.com/quantumass" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.28-1.23 3.28-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/></svg>
-                </a>
-                <a href="https://soufiane.masmoud.com" target="_blank" rel="noopener" aria-label="Website" title="Website">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
-                </a>
-                <a href="mailto:masmoud@live.com" aria-label="Email" title="Email">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.99 5.73a2 2 0 0 1-2.02 0L2 7"/></svg>
-                </a>
-                <a href="tel:+212651129471" aria-label="Phone" title="+212 651 129 471">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-                </a>
-                <a href="/Soufiane-Masmoud-CV.pdf" download aria-label="Download CV" title="Download CV (PDF)">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
-                </a>
-              </nav>
-            </header>
-          </div>
-
-          <!-- ============ RIGHT · SECTIONS ============ -->
-          <div class="section-pane" tabindex="0">
-
-            <!-- STATS -->
-            <section class="profile-section" data-section="stats">
-              <h2><span class="section-label">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17v-8"/></svg>
-                Stats</span></h2>
-              <ul class="summary-metrics">
-                <li class="summary-count"><strong>9+</strong> years</li>
-                <li class="summary-count"><strong>420+</strong> merged PRs</li>
-                <li class="summary-count"><strong>2</strong> smart-home apps</li>
-                <li class="summary-count"><strong>58+</strong> POS stores</li>
-                <li class="summary-count"><strong>95%</strong> HomePilot commits</li>
-              </ul>
-            </section>
-
-            <!-- EXPERIENCES -->
-            <section class="profile-section timeline-section" data-section="experiences">
-              <h2><span class="section-label">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                Experiences</span></h2>
-              <ul class="work-list timeline">
-
-                <li>
-                  <span class="tile tile--r" aria-hidden="true">R</span>
-                  <div>
-                    <div class="timeline-heading">
-                      <span><strong>iOS Developer</strong><span class="work-description"><a href="https://www.rademacher.de/" target="_blank" rel="noopener">Rademacher · HomePilot<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></span></span>
-                      <span class="timeline-period">11/2024 — Present</span>
-                    </div>
-                    <p>Main iOS developer — over 95% of commits since Nov 2024 and 70+ merged PRs on the shared HomePilot / Rademacher codebase.</p>
-                    <ul class="dotlist">
-                      <li>Built Smart Groups, Matter bridge config, multi-event automations, newsletter opt-in &amp; backup reminders.</li>
-                      <li>HTTPS-first local connections with certificate pinning to the Keychain.</li>
-                      <li>Replaced inherited CI with Xcode Cloud + a Bitbucket release-tag pipeline.</li>
-                    </ul>
-                  </div>
-                </li>
-
-                <li>
-                  <span class="tile tile--d" aria-hidden="true">D</span>
-                  <div>
-                    <div class="timeline-heading">
-                      <span><strong>iOS Developer</strong><span class="work-description"><a href="https://www.deltadore.com/" target="_blank" rel="noopener">Delta Dore · Tydom<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></span></span>
-                      <span class="timeline-period">06/2023 — Present</span>
-                    </div>
-                    <p>Multi-brand smart-home app — 350+ merged PRs across alarm, heating, shutters, cameras, routines, widgets and settings.</p>
-                    <ul class="dotlist">
-                      <li>Fixed crashes &amp; memory leaks in 20 modules, incl. Realm threading and gateway switching.</li>
-                      <li>Refactored product settings, routines and the design system; shipped Catalog Online v1.</li>
-                      <li>Built AI-assisted PR reviewers and a guided PR workflow gated on unit tests.</li>
-                    </ul>
-                  </div>
-                </li>
-
-                <li>
-                  <span class="tile tile--u" aria-hidden="true">U</span>
-                  <div>
-                    <div class="timeline-heading">
-                      <span><strong>iOS Developer</strong><span class="work-description">Utopie Maroc · Precision Systems (POS)</span></span>
-                      <span class="timeline-period">11/2017 — 06/2023</span>
-                    </div>
-                    <p>Led the POS app for stock, cash and product management used in 58+ stores — architecture, data models and UIKit screens.</p>
-                    <ul class="dotlist">
-                      <li>Integrated Apple Watch, Apple Pencil, ESC/POS printers, iCloud and RevenueCat IAP.</li>
-                      <li>Managed App Store Connect, TestFlight and GitLab CI/CD.</li>
-                    </ul>
-                  </div>
-                </li>
-
-              </ul>
-            </section>
-
-            <!-- SELECTED WORK / STORIES -->
-            <section class="profile-section" data-section="stories">
-              <h2><span class="section-label">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3Z"/></svg>
-                Selected work</span></h2>
-              <ul class="work-list stories">
-
-                <li>
-                  <svg class="row-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></svg>
-                  <div class="work-body">
-                    <span class="story-head"><strong>Smart Alarm, first screens to a full module</strong><span class="prod-tag">Tydom</span></span>
-                    <span class="work-description">Zones, access codes, detectors, sirens, SIM PIN/PUK and SMS alerts. Top contributor by commits, then hunted memory leaks across its navigation.</span>
-                  </div>
-                </li>
-
-                <li>
-                  <svg class="row-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                  <div class="work-body">
-                    <span class="story-head"><strong>Smart Groups for mixed devices</strong><span class="prod-tag">HomePilot</span></span>
-                    <span class="work-description">Extended models, group controls, pairing and automation targeting so lights, blinds and sensors work together — a seven-week, four-feature effort.</span>
-                  </div>
-                </li>
-
-                <li>
-                  <svg class="row-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg>
-                  <div class="work-body">
-                    <span class="story-head"><strong>Widget migration that protects setups</strong><span class="prod-tag">Tydom 4.21</span></span>
-                    <span class="work-description">Re-keyed gateway-bound widgets by home, migrated stored data once and bridged old identifiers so installed widgets survive. Unit-tested guards.</span>
-                  </div>
-                </li>
-
-                <li>
-                  <svg class="row-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-                  <div class="work-body">
-                    <span class="story-head"><strong>Secure local connections</strong><span class="prod-tag">HomePilot</span></span>
-                    <span class="work-description">HTTPS-first gateway traffic with first-use certificate pinning and Keychain fingerprints; traced login refusals misread as missing HTTPS and added tests.</span>
-                  </div>
-                </li>
-
-                <li>
-                  <svg class="row-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                  <div class="work-body">
-                    <span class="story-head"><strong>Deep links that survive a cold start</strong><span class="prod-tag">Tydom 4.21.10</span></span>
-                    <span class="work-description">After the SceneDelegate move, links arrived before the home screen existed. Queued and replayed them when ready, discarded on logout or account switch.</span>
-                  </div>
-                </li>
-
-              </ul>
-            </section>
-
-            <!-- PROJECTS / BUILDING -->
-            <section class="profile-section" data-section="building">
-              <h2><span class="section-label">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect x="14" y="2" width="8" height="8" rx="1"/></svg>
-                Projects</span></h2>
-              <ul class="work-list building">
-
-                <li>
-                  <span class="tile" aria-hidden="true">T</span>
-                  <div class="work-body">
-                    <span><a href="https://textgenieai.com" target="_blank" rel="noopener">TextGenieAI<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><span class="work-description">AI writing assistant for macOS &amp; browsers with 30+ text actions.</span></span>
-                    <span class="entry-date">2025 — now</span>
-                  </div>
-                </li>
-
-                <li>
-                  <span class="tile" aria-hidden="true">R</span>
-                  <div class="work-body">
-                    <span><a href="https://apps.apple.com/us/app/receiptago-receipt-scanner/id6762562582" target="_blank" rel="noopener">ReceiptaGo<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><span class="work-description">iPhone &amp; iPad expense tracker — OCR + AI receipts, iCloud sync.</span></span>
-                    <span class="entry-date">2026</span>
-                  </div>
-                </li>
-
-                <li>
-                  <span class="tile" aria-hidden="true">W</span>
-                  <div class="work-body">
-                    <span><a href="https://github.com/quantumass/Where-is-my-cash-Web" target="_blank" rel="noopener">WMC · Spending Tracker<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><span class="work-description">Budgets, recurring transactions and CSV import / export.</span></span>
-                  </div>
-                </li>
-
-                <li>
-                  <span class="tile" aria-hidden="true">S</span>
-                  <div class="work-body">
-                    <span><a href="https://github.com/quantumass/Simulator-Manager" target="_blank" rel="noopener">Simulator-Manager<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><span class="work-description">A macOS control center for iOS Simulators, powered by simctl in SwiftUI.</span></span>
-                  </div>
-                </li>
-
-                <li>
-                  <span class="tile" aria-hidden="true">F</span>
-                  <div class="work-body">
-                    <span><a href="https://github.com/quantumass/FileOrganizer" target="_blank" rel="noopener">FileOrganizer<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><span class="work-description">A native macOS menu-bar utility that cleans up messy Finder folders.</span></span>
-                  </div>
-                </li>
-
-              </ul>
-            </section>
-
-            <!-- TOOLKIT -->
-            <section class="profile-section" data-section="toolkit">
-              <h2><span class="section-label">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
-                Toolkit</span></h2>
-
-              <div class="tk-group">
-                <p class="tk-cat">Languages &amp; UI</p>
-                <ul class="toolkit">
-                  <li class="tool-badge">Swift</li><li class="tool-badge">Swift Concurrency</li><li class="tool-badge">SwiftUI</li><li class="tool-badge">UIKit</li><li class="tool-badge">Combine</li><li class="tool-badge">RxSwift</li><li class="tool-badge">WidgetKit</li><li class="tool-badge">App Intents</li>
-                </ul>
-              </div>
-              <div class="tk-group">
-                <p class="tk-cat">Architecture</p>
-                <ul class="toolkit">
-                  <li class="tool-badge">VIPER / Clean Swift</li><li class="tool-badge">MVVM</li><li class="tool-badge">Swift Packages</li><li class="tool-badge">Design Systems</li><li class="tool-badge">Multi-brand Apps</li>
-                </ul>
-              </div>
-              <div class="tk-group">
-                <p class="tk-cat">Data &amp; Networking</p>
-                <ul class="toolkit">
-                  <li class="tool-badge">Realm</li><li class="tool-badge">Core Data</li><li class="tool-badge">Keychain</li><li class="tool-badge">iCloud</li><li class="tool-badge">Alamofire</li><li class="tool-badge">WebSocket</li><li class="tool-badge">TLS Pinning</li>
-                </ul>
-              </div>
-              <div class="tk-group">
-                <p class="tk-cat">Smart Home</p>
-                <ul class="toolkit">
-                  <li class="tool-badge">Matter</li><li class="tool-badge">Zigbee</li><li class="tool-badge">X3D</li><li class="tool-badge">DuoFern</li>
-                </ul>
-              </div>
-              <div class="tk-group">
-                <p class="tk-cat">Quality &amp; Delivery</p>
-                <ul class="toolkit">
-                  <li class="tool-badge">XCTest</li><li class="tool-badge">Instruments</li><li class="tool-badge">Crashlytics</li><li class="tool-badge">Xcode Cloud</li><li class="tool-badge">Bitbucket Pipelines</li><li class="tool-badge">TestFlight</li><li class="tool-badge">App Store Connect</li>
-                </ul>
-              </div>
-              <div class="tk-group">
-                <p class="tk-cat">AI Tooling</p>
-                <ul class="toolkit">
-                  <li class="tool-badge">Claude Code skills</li><li class="tool-badge">PR review plugins</li><li class="tool-badge">Agent workflows</li>
-                </ul>
-              </div>
-            </section>
-
-            <!-- EDUCATION -->
-            <section class="profile-section" data-section="education">
-              <h2><span class="section-label">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg>
-                Education</span></h2>
-              <ul class="work-list">
-                <li>
-                  <svg class="row-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg>
-                  <div class="work-body">
-                    <span><strong>Professional Bachelor's</strong><span class="work-description">Software Engineering &amp; Advanced Administration of Systems &amp; Networks · EST Casablanca</span></span>
-                    <span class="entry-date">2016 — 2017</span>
-                  </div>
-                </li>
-                <li>
-                  <svg class="row-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg>
-                  <div class="work-body">
-                    <span><strong>DUT · Computer Engineering</strong><span class="work-description">EST Casablanca</span></span>
-                    <span class="entry-date">2014 — 2016</span>
-                  </div>
-                </li>
-              </ul>
-            </section>
-
-            <!-- LANGUAGES -->
-            <section class="profile-section" data-section="languages">
-              <h2><span class="section-label">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
-                Languages</span></h2>
-              <ul class="lang-list">
-                <li><span>Arabic</span><span class="lang-level">Native</span></li>
-                <li><span>English</span><span class="lang-level">Professional</span></li>
-                <li><span>French</span><span class="lang-level">Limited professional</span></li>
-              </ul>
-            </section>
-
-          </div>
-        </article>
-
-        <!-- SIGNATURE -->
-        <footer class="signature">
-          <span class="sig-side sig-left">Casablanca · Morocco</span>
-          <a class="brand" href="#top" aria-label="Soufiane Masmoud home">
-            <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="18" height="18"><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="16" y="21.5" text-anchor="middle" font-family="Geist, sans-serif" font-size="12.5" font-weight="700" fill="currentColor" letter-spacing="-.5">SM</text></svg>
-            </span>
-            soufiane.masmoud
-          </a>
-          <a class="create-bio" href="/Soufiane-Masmoud-CV.pdf" download>Download CV ↓</a>
-        </footer>
-      </div>
-    </div>
+  <main class="wrap">
+    <span class="mark">SM</span>
+    <h1>Soufiane Masmoud</h1>
+    <p><span class="spin" style="display:inline-block;vertical-align:-3px;margin-right:8px"></span>Taking you to my nym.so bio…</p>
+    <a class="btn" href="https://nym.so/masmoud">Continue to nym.so/masmoud ↗</a>
   </main>
-
-  <script src="/assets/app.js"></script>
+  <script>
+    // Immediate client-side redirect (meta refresh is the no-JS fallback).
+    window.location.replace("https://nym.so/masmoud");
+  </script>
 </body>
 </html>
